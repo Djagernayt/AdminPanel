@@ -1,0 +1,85 @@
+{
+  "name": "SitiFehuAdmin",
+  "version": "1.1.0",
+  "description": "Админ-панель для управления",
+  "main": "main.js",
+  "scripts": {
+    "start": "npm run build && electron .",
+    "build": "webpack --mode production",
+    "dev": "concurrently \"npm run build -- --watch\" \"npm run electron\"",
+    "electron": "electron .",
+    "dist": "npm run build && electron-builder",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "bcrypt": "^5.0.1",
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "drivelist": "^12.0.2",
+    "electron-store": "^10.0.0",
+    "ethers": "^6.13.4",
+    "express": "^4.21.1",
+    "is-online": "^11.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.0",
+    "qrcode": "^1.5.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-icons": "^5.3.0",
+    "react-modal": "^3.16.1",
+    "react-router-dom": "^6.3.0",
+    "react-toastify": "^10.0.6",
+    "speakeasy": "^2.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.4",
+    "@babel/preset-react": "^7.24.7",
+    "autoprefixer": "^10.4.20",
+    "babel-loader": "^9.2.1",
+    "concurrently": "^9.0.1",
+    "css-loader": "^7.1.2",
+    "electron": "^32.2.0",
+    "electron-builder": "^25.0.5",
+    "file-loader": "^6.2.0",
+    "html-webpack-plugin": "^5.6.0",
+    "postcss": "^8.5.3",
+    "postcss-loader": "^8.1.1",
+    "style-loader": "^4.0.0",
+    "tailwindcss": "^3.4.17",
+    "webpack": "^5.94.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.1.0",
+    "webpack-obfuscator": "^3.5.1"
+  },
+  "build": {
+    "appId": "ADMIN1",
+    "productName": "SitFehuWalletAdmin",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "dist/**/*",
+      "public/**/*",
+      "server/**/*",
+      "preload.js",
+      "main.js",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": "nsis",
+      "icon": "assets/logo.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "author": "Radmir SIT",
+  "license": "ISC"
+}
